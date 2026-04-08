@@ -41,7 +41,7 @@ export function useLocation() {
       mounted = false;
       watchRef.current?.remove();
     };
-  }, []);
+  }, [setUserLocation]);
 
   return { speed, heading, errorMsg };
 }

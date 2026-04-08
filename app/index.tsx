@@ -18,7 +18,7 @@ export default function HomeScreen() {
   const { startNavigation } = useAppNavigation();
   const { loadRides } = useRidesStore();
 
-  useEffect(() => { loadRides(); }, []);
+  useEffect(() => { loadRides(); }, [loadRides]);
 
   const handleStartNavigation = async () => {
     try {

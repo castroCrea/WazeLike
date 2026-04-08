@@ -6,7 +6,7 @@ import RideCard from '../components/RideCard';
 export default function HistoryScreen() {
   const { rides, loadRides } = useRidesStore();
 
-  useEffect(() => { loadRides(); }, []);
+  useEffect(() => { loadRides(); }, [loadRides]);
 
   return (
     <View style={styles.container}>

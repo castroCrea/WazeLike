@@ -78,6 +78,7 @@ export function useRideTracking() {
     await endCurrentRide(totalDistance.current, avgSpeed);
     totalDistance.current = 0;
     lastPosition.current = null;
+    startTime.current = null;
     setDistance(0);
     setElapsed(0);
     setAvgSpeed(0);

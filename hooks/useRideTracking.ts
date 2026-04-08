@@ -75,7 +75,9 @@ export function useRideTracking() {
   }, [userLocation, isNavigating]);
 
   const stopTracking = async () => {
-    await endCurrentRide(totalDistance.current, avgSpeed);
+    const finalElapsed = startTime.current !== null ? (Date.now() - startTime.current) / 1000 : 0;
+    const finalAvgSpeed = finalElapsed > 0 ? totalDistance.current / finalElapsed : 0;
+    await endCurrentRide(totalDistance.current, finalAvgSpeed);
     totalDistance.current = 0;
     lastPosition.current = null;
     startTime.current = null;

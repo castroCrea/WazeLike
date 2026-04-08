@@ -1,0 +1,29 @@
+{
+  "expo": {
+    "name": "WazeLike",
+    "slug": "wazelike",
+    "version": "1.0.0",
+    "scheme": "wazelike",
+    "orientation": "portrait",
+    "userInterfaceStyle": "dark",
+    "platforms": ["ios", "android"],
+    "plugins": [
+      "expo-router",
+      [
+        "expo-location",
+        {
+          "locationAlwaysAndWhenInUsePermission": "Allow WazeLike to use your location for navigation."
+        }
+      ]
+    ],
+    "android": {
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/adaptive-icon.png",
+        "backgroundColor": "#0A0A0A"
+      }
+    },
+    "ios": {
+      "supportsTablet": true
+    }
+  }
+}

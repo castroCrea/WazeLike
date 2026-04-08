@@ -35,7 +35,9 @@ export function useRideTracking() {
     if (isNavigating) {
       startTime.current = Date.now();
       intervalRef.current = setInterval(() => {
-        setElapsed(Math.floor((Date.now() - (startTime.current ?? Date.now())) / 1000));
+        if (startTime.current !== null) {
+          setElapsed(Math.floor((Date.now() - startTime.current) / 1000));
+        }
       }, 1000);
     } else {
       if (intervalRef.current) {
@@ -63,7 +65,7 @@ export function useRideTracking() {
       totalDistance.current += d;
       setDistance(totalDistance.current);
       
-      const elapsedSec = (Date.now() - (startTime.current ?? Date.now())) / 1000;
+      const elapsedSec = startTime.current !== null ? (Date.now() - startTime.current) / 1000 : 0;
       if (elapsedSec > 0) {
         setAvgSpeed(totalDistance.current / elapsedSec);
       }

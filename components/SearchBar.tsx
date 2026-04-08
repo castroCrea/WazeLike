@@ -3,6 +3,8 @@ import { View, TextInput, FlatList, TouchableOpacity, Text, StyleSheet, Activity
 import { searchLocation, GeocodingResult } from '../services/api/geocoding';
 import { useMapStore } from '../features/map/useMapStore';
 
+const MIN_SEARCH_LENGTH = 3;
+
 export default function SearchBar() {
   const [query, setQuery] = useState('');
   const [results, setResults] = useState<GeocodingResult[]>([]);
@@ -11,7 +13,7 @@ export default function SearchBar() {
 
   const search = useCallback(async (text: string) => {
     setQuery(text);
-    if (text.length < 3) { setResults([]); return; }
+    if (text.length < MIN_SEARCH_LENGTH) { setResults([]); return; }
     setLoading(true);
     try {
       const res = await searchLocation(text);
